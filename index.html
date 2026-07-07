@@ -46,12 +46,13 @@
     <header class="sticky top-0 z-50 glass border-b border-emerald-900/10 dark:border-emerald-100/10 shadow-sm">
         <div class="max-w-xl mx-auto px-4 py-3 flex items-center justify-between">
             <div class="flex items-center space-x-3">
-                <div class="w-10 h-10 bg-white flex items-center justify-center rounded-full border border-brand-green shadow-sm">
+                <div class="w-10 h-10 bg-white flex items-center justify-center rounded-full border border-brand-green shadow-sm shrink-0">
                     <i class="fa-solid fa-leaf text-brand-green text-lg"></i>
                 </div>
                 <div>
+                    <!-- Added Line Top of Brand Name -->
+                    <span class="block text-[9px] font-bold text-brand-gold uppercase tracking-wider leading-none mb-1">Cold Pressed Oil 100% Pure</span>
                     <h1 class="font-bold text-base leading-none tracking-tight text-brand-green dark:text-emerald-400">SATHGURU</h1>
-                    <span class="text-[10px] text-gray-500 dark:text-gray-400 font-medium tracking-wider uppercase">Natural • Pure • Trusted</span>
                 </div>
             </div>
             
@@ -78,6 +79,16 @@
 
     <!-- Product Dynamic Catalog Grid -->
     <main class="max-w-xl mx-auto w-full px-4 py-6 flex-grow">
+        <!-- Sticky Bulk Order WhatsApp CTA Button -->
+        <div class="mb-5">
+            <a href="https://wa.me/9198717867114?text=Hello%20Sathguru%20Natural%2C%20I%20want%20to%20inquire%20about%20a%20bulk%20order." 
+               target="_blank" 
+               class="flex items-center justify-center gap-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm py-3.5 px-4 rounded-xl shadow-md transform active:scale-[0.99] transition duration-150 tracking-wide">
+                <i class="fa-brands fa-whatsapp text-xl animate-pulse"></i>
+                <span>Order in Bulk? Contact on WhatsApp</span>
+            </a>
+        </div>
+
         <div id="oil-list" class="space-y-3">
             <!-- Items injected programmatically below -->
         </div>
@@ -111,15 +122,15 @@
     <!-- Rendering and Filtering Logic Engine -->
     <script>
         const products = [
-            { id: 1, name: "Badam Oil", price: 399, icon: "fa-nuts" },
-            { id: 2, name: "Neem Oil", price: 149, icon: "fa-leaf" },
-            { id: 3, name: "Alsi Oil", price: 199, icon: "fa-wheat-awn" },
-            { id: 4, name: "Olive Oil", price: 299, icon: "fa-oil-well" },
-            { id: 5, name: "Castor Oil", price: 199, icon: "fa-seedling" },
-            { id: 6, name: "Clove Oil", price: 499, icon: "fa-mortar-pestle" },
-            { id: 7, name: "Amla Oil", price: 149, icon: "fa-apple-whole" },
-            { id: 8, name: "Coconut Oil", price: 149, icon: "fa-cookie" },
-            { id: 9, name: "Chameli Oil", price: 199, icon: "fa-spa" }
+            { id: 1, name: "Badam Oil", price: 399 },
+            { id: 2, name: "Neem Oil", price: 149 },
+            { id: 3, name: "Alsi Oil", price: 199 },
+            { id: 4, name: "Olive Oil", price: 299 },
+            { id: 5, name: "Castor Oil", price: 199 },
+            { id: 6, name: "Clove Oil", price: 499 },
+            { id: 7, name: "Amla Oil", price: 149 },
+            { id: 8, name: "Coconut Oil", price: 149 },
+            { id: 9, name: "Chameli Oil", price: 199 }
         ];
 
         function renderProducts() {
