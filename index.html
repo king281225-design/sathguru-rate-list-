@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sathguru Natural - Digital Rate List</title>
+    <meta name="description" content="Sathguru Natural Oils - 100% Natural Ingredients, Cold Pressed, Chemical Free & Safe. Explore our pure product rate list.">
+    
+    <!-- Tailwind CSS & FontAwesome Icons -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            green: '#0F4C3A',
+                            gold: '#D4AF37',
+                            lightBg: '#F4F7F5',
+                            darkBg: '#121B18'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .dark .glass {
+            background: rgba(18, 27, 24, 0.9);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-brand-lightBg dark:bg-brand-darkBg text-gray-800 dark:text-gray-100 font-sans transition-colors duration-300 min-h-screen flex flex-col">
+
+    <!-- Sticky Navigation Header -->
+    <header class="sticky top-0 z-50 glass border-b border-emerald-900/10 dark:border-emerald-100/10 shadow-sm">
+        <div class="max-w-xl mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-white flex items-center justify-center rounded-full border border-brand-green shadow-sm">
+                    <i class="fa-solid fa-leaf text-brand-green text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-base leading-none tracking-tight text-brand-green dark:text-emerald-400">SATHGURU</h1>
+                    <span class="text-[10px] text-gray-500 dark:text-gray-400 font-medium tracking-wider uppercase">Natural • Pure • Trusted</span>
+                </div>
+            </div>
+            
+            <button onclick="toggleDarkMode()" class="p-2 text-brand-green dark:text-emerald-400 focus:outline-none" aria-label="Toggle dark mode">
+                <i id="theme-icon" class="fa-solid fa-moon text-xl"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero / Brand Pillars Section -->
+    <section class="bg-brand-green text-white text-center py-8 px-4 relative overflow-hidden">
+        <div class="relative z-10 max-w-xl mx-auto">
+            <h2 class="text-2xl font-serif tracking-wide text-amber-100 font-semibold mb-1">OFFICIAL RATE LIST</h2>
+            <div class="w-16 h-[2px] bg-brand-gold mx-auto mb-4"></div>
+            
+            <!-- Live Search Interface -->
+            <div class="relative max-w-sm mx-auto mt-4">
+                <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                <input type="text" id="search-input" oninput="filterOils()" placeholder="Search pure oils..." 
+                       class="w-full pl-10 pr-4 py-2 bg-white dark:bg-zinc-900 border-none rounded-xl text-sm text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-brand-gold shadow-md">
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Dynamic Catalog Grid -->
+    <main class="max-w-xl mx-auto w-full px-4 py-6 flex-grow">
+        <div id="oil-list" class="space-y-3">
+            <!-- Items injected programmatically below -->
+        </div>
+    </main>
+
+    <!-- Trust Quality Tags & Footer Banner -->
+    <footer class="bg-white dark:bg-zinc-950 border-t border-emerald-900/10 dark:border-zinc-800 text-xs py-6 px-4 mt-auto">
+        <div class="max-w-xl mx-auto space-y-6">
+            <!-- 4 Grid Core Badges -->
+            <div class="grid grid-cols-2 gap-3 text-center font-medium text-[11px] text-brand-green dark:text-emerald-400">
+                <div class="p-2 bg-emerald-50 dark:bg-emerald-950/30 rounded-lg flex items-center justify-center gap-1.5 border border-emerald-100 dark:border-emerald-900/40">
+                    <i class="fa-solid fa-seedling text-brand-gold"></i> 100% Natural Ingredients
+                </div>
+                <div class="p-2 bg-emerald-50 dark:bg-emerald-950/30 rounded-lg flex items-center justify-center gap-1.5 border border-emerald-100 dark:border-emerald-900/40">
+                    <i class="fa-solid fa-droplet text-brand-gold"></i> Cold Pressed Oils
+                </div>
+                <div class="p-2 bg-emerald-50 dark:bg-emerald-950/30 rounded-lg flex items-center justify-center gap-1.5 border border-emerald-100 dark:border-emerald-900/40">
+                    <i class="fa-solid fa-flask-vial text-brand-gold"></i> Chemical Free & Safe
+                </div>
+                <div class="p-2 bg-emerald-50 dark:bg-emerald-950/30 rounded-lg flex items-center justify-center gap-1.5 border border-emerald-100 dark:border-emerald-900/40">
+                    <i class="fa-solid fa-heart text-brand-gold"></i> Goodness of Nature
+                </div>
+            </div>
+
+            <div class="text-center text-[10px] text-gray-400 dark:text-gray-500 pt-2 border-t border-gray-100 dark:border-zinc-900">
+                &copy; 2026 Sathguru Natural. Certified Pure Products.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Rendering and Filtering Logic Engine -->
+    <script>
+        const products = [
+            { id: 1, name: "Badam Oil", price: 399, icon: "fa-nuts" },
+            { id: 2, name: "Neem Oil", price: 149, icon: "fa-leaf" },
+            { id: 3, name: "Alsi Oil", price: 199, icon: "fa-wheat-awn" },
+            { id: 4, name: "Olive Oil", price: 299, icon: "fa-oil-well" },
+            { id: 5, name: "Castor Oil", price: 199, icon: "fa-seedling" },
+            { id: 6, name: "Clove Oil", price: 499, icon: "fa-mortar-pestle" },
+            { id: 7, name: "Amla Oil", price: 149, icon: "fa-apple-whole" },
+            { id: 8, name: "Coconut Oil", price: 149, icon: "fa-cookie" },
+            { id: 9, name: "Chameli Oil", price: 199, icon: "fa-spa" }
+        ];
+
+        function renderProducts() {
+            const container = document.getElementById('oil-list');
+            container.innerHTML = '';
+
+            products.forEach(item => {
+                container.innerHTML += `
+                    <div class="oil-card bg-white dark:bg-zinc-900 p-3 rounded-xl border border-gray-100 dark:border-zinc-800 shadow-sm flex items-center justify-between transition active:scale-[0.99]" data-name="${item.name.toLowerCase()}">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-8 h-8 rounded-full bg-amber-50 dark:bg-zinc-800 text-brand-gold flex items-center justify-center text-xs font-bold">
+                                ${item.id}
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-sm tracking-tight text-gray-900 dark:text-gray-100">${item.name}</h3>
+                                <span class="text-[10px] bg-emerald-50 dark:bg-emerald-950 text-brand-green dark:text-emerald-400 px-2 py-0.5 rounded font-medium">Pure & Natural</span>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-xs text-gray-400 block leading-none">MRP</span>
+                            <span class="text-base font-bold text-brand-green dark:text-emerald-400">₹${item.price}</span>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function filterOils() {
+            const query = document.getElementById('search-input').value.toLowerCase();
+            document.querySelectorAll('.oil-card').forEach(card => {
+                const name = card.getAttribute('data-name');
+                card.style.display = name.includes(query) ? 'flex' : 'none';
+            });
+        }
+
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+            const icon = document.getElementById('theme-icon');
+            icon.className = document.documentElement.classList.contains('dark') ? 'fa-solid fa-sun text-xl' : 'fa-solid fa-moon text-xl';
+        }
+
+        window.addEventListener('DOMContentLoaded', renderProducts);
+    </script>
+</body>
+</html>
